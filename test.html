@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Test Sécurisé</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; background: #f0f0f0;">
+
+    <h1>Test de la Caméra et de la Localisation</h1>
+    <p>Ce test fonctionne localement sur votre ordinateur.</p>
+
+    <!-- Boutons pour lancer les demandes -->
+    <button onclick="allumerCamera()" style="padding: 10px; margin: 10px;">1. Tester Caméra</button>
+    <button onclick="trouverPosition()" style="padding: 10px; margin: 10px;">2. Tester GPS</button>
+
+    <br><br>
+    <!-- Zone pour voir la caméra -->
+    <video id="maVideo" width="400" autoplay playsinline style="background: black; border-radius: 8px;"></video>
+    
+    <!-- Zone pour voir le texte du GPS -->
+    <p id="affichageGps" style="font-weight: bold; color: blue;"></p>
+
+    <script>
+    // Code pour la caméra
+    function allumerCamera() {
+        navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+        .then(function(flux) {
+            document.getElementById('maVideo').srcObject = flux;
+        })
+        .catch(function(err) {
+            alert("Impossible d'accéder à la caméra : " + err.message);
+        });
+    }
+
+    // Code pour la localisation
+    function trouverPosition() {
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                document.getElementById('affichageGps').innerHTML = 
+                    "Ma position : Latitude " + position.coords.latitude + " | Longitude " + position.coords.longitude;
+            }, function(err) {
+                alert("Accès refusé ou erreur GPS : " + err.message);
+            });
+        } else {
+            alert("Votre navigateur ne gère pas le GPS.");
+        }
+    }
+    </script>
+
+</body>
+</html>
+
